@@ -1,0 +1,19 @@
+@* razor code block => set values for the layout *@
+@{
+    @* viewdata - send the page title to the layout *@
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Welcome</h1>
+        <p class="page-sub">Route Gym Management</p>
+    </div>
+</div>
+
+<div class="card-r" style="padding:24px">
+    <h2>Membership plans</h2>
+    <p>Browse the membership plans offered by the gym.</p>
+    @* tag helpers => create the URL for the plan controller index action *@
+    <a asp-controller="Plan" asp-action="Index" class="btn-r btn-primary-r">View plans</a>
+</div>

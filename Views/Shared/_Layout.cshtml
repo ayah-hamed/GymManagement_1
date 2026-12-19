@@ -1,0 +1,83 @@
+@* razor code block - read controller and page title from the current request *@
+@{
+    @* route data => identify the active controller for the navigation *@
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    @* ?? means use the fallback title when the first value is null *@
+    var title = ViewData["Title"] as string ?? "Gym";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@title · Route Gym</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    @* ~/ => file path relative to the web app root; asp.net core resolves it *@
+    <link rel="stylesheet" href="~/assets/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/assets/css/route.css" />
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            @* mvc tag helpers - generate links to the controller and action *@
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark">R</span>
+                <span class="brand-text">
+                    <span class="brand-name">ROUTE</span>
+                    <span class="brand-sub">Gym Management</span>
+                </span>
+            </a>
+
+            <nav>
+                <div class="nav-group">
+                    <div class="nav-label">Overview</div>
+                    @* @(...) => evaluate c# inside html; ternary selects the active class *@
+                    <a class="nav-link-r @(currentController == "Home" ? "active" : "")" asp-controller="Home" asp-action="Index"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+                </div>
+                <div class="nav-group">
+                    <div class="nav-label">People</div>
+                    <span class="nav-link-r" aria-disabled="true" title="Not covered in this session" style="opacity:.55;cursor:default"><i class="bi bi-people"></i> Members</span>
+                    <span class="nav-link-r" aria-disabled="true" title="Not covered in this session" style="opacity:.55;cursor:default"><i class="bi bi-person-badge"></i> Trainers</span>
+                </div>
+                <div class="nav-group">
+                    <div class="nav-label">Gym</div>
+                    <a class="nav-link-r @(currentController == "Plan" ? "active" : "")" asp-controller="Plan" asp-action="Index"><i class="bi bi-tags"></i> Plans</a>
+                    <span class="nav-link-r" aria-disabled="true" title="Not covered in this session" style="opacity:.55;cursor:default"><i class="bi bi-card-checklist"></i> Memberships</span>
+                    <span class="nav-link-r" aria-disabled="true" title="Not covered in this session" style="opacity:.55;cursor:default"><i class="bi bi-calendar-week"></i> Sessions</span>
+                </div>
+            </nav>
+
+            <div class="sidebar-foot">
+                <span class="track-chip">.NET Track</span>
+                <span>Route Academy</span>
+            </div>
+        </aside>
+        <div class="scrim" data-nav-toggle></div>
+
+        <div class="main">
+            <header class="topbar">
+                <button class="burger" type="button" data-nav-toggle aria-label="Open menu"><i class="bi bi-list"></i></button>
+                <div class="crumbs">
+                    <a asp-controller="Home" asp-action="Index"><i class="bi bi-house-door"></i></a>
+                    <span class="sep">/</span>
+                    <span class="here">@title</span>
+                </div>
+                <div class="topbar-right">
+                    <span class="date-chip"><i class="bi bi-calendar3"></i> @DateTime.Now.ToString("dddd, d MMM yyyy", System.Globalization.CultureInfo.InvariantCulture)</span>
+                </div>
+            </header>
+
+            <main class="content">
+                @* renderbody - insert the selected view into the shared layout *@
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+    <script src="~/assets/js/site.js"></script>
+    @* optional scripts section - a view can supply additional javascript *@
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.13.12514.329 stable
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GymManagement", "GymManagement.csproj", "{C027F6DB-28DC-547B-80DC-F8209085842D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C027F6DB-28DC-547B-80DC-F8209085842D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C027F6DB-28DC-547B-80DC-F8209085842D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C027F6DB-28DC-547B-80DC-F8209085842D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C027F6DB-28DC-547B-80DC-F8209085842D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {FBB31597-EB02-43F1-B940-9C7BA1A5E8E5}
+	EndGlobalSection
+EndGlobal

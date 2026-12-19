@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <!-- target framework => this project uses .net 9 -->
+    <TargetFramework>net9.0</TargetFramework>
+    <!-- nullable checking - warn about possible null references -->
+    <Nullable>enable</Nullable>
+    <!-- implicit usings - adds common namespaces automatically -->
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- nuget package - sql server provider for ef core -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.11" />
+    <!-- ef tools - supports migration commands in visual studio -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.11">
+      <!-- private assets - development dependency is not exposed to projects that reference this one -->
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <!-- design package - supports ef core design-time and migration tooling -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.11">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- copy seed data to the output and published folders -->
+    <Content Update="Data/Seed/plans.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Data\Configurations\" />
+    <Folder Include="Models\" />
+  </ItemGroup>
+</Project>

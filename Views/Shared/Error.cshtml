@@ -1,0 +1,8 @@
+@* razor code block - set the error page title *@
+@{
+    ViewData["Title"] = "Error";
+}
+<h1 class="page-title">Something went wrong</h1>
+<p>Please return to the home page and try again.</p>
+@* tag helpers => generate a link back to the home action *@
+<a asp-controller="Home" asp-action="Index" class="btn-r btn-outline-r">Home</a>
